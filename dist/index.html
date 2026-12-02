@@ -42,10 +42,12 @@
 
     <div class="workspace">
       <section class="panel input-panel" aria-labelledby="input-heading">
+        <details id="input-details" class="input-details" open>
+        <summary><span><span class="step-label">Dina uppgifter</span><strong id="input-heading">Ändra dina uppgifter</strong><small id="input-summary">500 000 kr sparat · 45 år · 2 500 kr/mån</small></span><span class="collapse-label">Visa/dölj</span></summary>
+        <div class="input-content">
         <div class="section-head">
           <div>
-            <span class="step-label">Dina uppgifter</span>
-            <h2 id="input-heading">Så ser ditt sparande ut</h2>
+            <h2>Så ser ditt sparande ut</h2>
           </div>
           <button class="text-button" id="reset-button" type="button">Återställ</button>
         </div>
@@ -124,6 +126,9 @@
             <label class="field compact inflation-field"><span>Antagen inflation</span><span class="input-wrap"><input id="inflation" type="number" min="0" max="10" step="0.1" value="2" inputmode="decimal"><em>%/år</em></span></label>
           </div>
         </details>
+        <button id="show-results" class="primary-button" type="button">Visa tre månadsutfall ↓</button>
+        </div>
+        </details>
       </section>
 
       <aside class="panel result-panel" aria-live="polite" aria-labelledby="result-heading">
@@ -132,6 +137,15 @@
           <span>Prognos vid <strong id="years-label">22 år</strong> till pension</span>
           <span id="value-mode">Dagens penningvärde</span>
         </div>
+        <section class="monthly-scenarios" id="monthly-scenarios" aria-labelledby="monthly-scenario-heading">
+          <div class="monthly-scenario-heading"><span class="step-label">Direkt jämförelse</span><h2 id="monthly-scenario-heading">Vad kan det ge per månad?</h2><p>Ungefärligt månadsbelopp under 20 år, före skatt. Ändras direkt när du justerar uppgifterna.</p></div>
+          <div class="monthly-scenario-grid">
+            <article class="monthly-card low"><span class="scenario-kicker">Låg avkastning</span><small id="low-assumptions">–</small><p>Behåll <strong id="low-monthly-keep">–</strong></p><p>Byt <strong id="low-monthly-switch">–</strong></p><div class="monthly-card-diff">Skillnad <b id="low-monthly-diff">–</b></div></article>
+            <article class="monthly-card base"><span class="scenario-kicker">Standard</span><small id="base-assumptions">–</small><p>Behåll <strong id="base-monthly-keep">–</strong></p><p>Byt <strong id="base-monthly-switch">–</strong></p><div class="monthly-card-diff">Skillnad <b id="base-monthly-diff">–</b></div></article>
+            <article class="monthly-card high"><span class="scenario-kicker">Hög avkastning</span><small id="high-assumptions">–</small><p>Behåll <strong id="high-monthly-keep">–</strong></p><p>Byt <strong id="high-monthly-switch">–</strong></p><div class="monthly-card-diff">Skillnad <b id="high-monthly-diff">–</b></div></article>
+          </div>
+          <p class="monthly-caveat">Slutkapitalet delas förenklat på 240 månader. Ingen fortsatt avkastning under utbetalning ingår.</p>
+        </section>
         <div class="result-hero">
           <p id="result-prefix">I grundscenariot kan ett byte ge</p>
           <h2 id="result-heading"><span id="difference">+231 000</span> <small>kr</small></h2>
@@ -187,12 +201,6 @@
         <div class="fee-summary">
           <p><span id="keep-total-label">Behåll AMF traditionell</span><strong id="keep-fees-total">Beräknade avgifter: –</strong></p>
           <p><span>Byt till Folksam LO fond</span><strong id="switch-fees-total">Beräknade avgifter: –</strong></p>
-        </div>
-
-        <div class="monthly-equivalent">
-          <span class="calendar-icon" aria-hidden="true"></span>
-          <p><span>Grovt omräknat till 20 års utbetalning</span><strong id="monthly-difference">cirka +963 kr/mån</strong></p>
-          <button class="info-button small" type="button" data-dialog-open="monthly-dialog" aria-label="Läs om månadsbeloppet">?</button>
         </div>
 
         <section class="scenario-section" aria-labelledby="scenario-heading">

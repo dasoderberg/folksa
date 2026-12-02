@@ -173,6 +173,7 @@ function update() {
   const high = scenario(input, input.keepReturn + 0.015, input.switchReturn + 0.03);
   const diff = base.switched.balance - base.keep.balance;
   const positive = diff >= 0;
+  setText("input-summary", `${money(input.capital)} kr sparat · ${input.age} år · ${money(input.monthly)} kr/mån`);
 
   setText("years-label", `${input.years} år`);
   setText("value-mode", input.real ? "Dagens penningvärde" : "Nominella kronor");
@@ -197,10 +198,13 @@ function update() {
   setText("premium-growth-note", `Premien ökar från ${money(input.monthly)} till cirka ${money(finalMonthly)} kr/mån med ${(input.wageGrowth * 100).toFixed(1).replace(".", ",")} % löneökning.`);
   setText("keep-fees-total", `Beräknade avgifter: ${money(base.keep.fees)} kr`);
   setText("switch-fees-total", `Beräknade avgifter: ${money(base.switched.fees)} kr`);
-  setText("monthly-difference", `cirka ${differenceLabel(diff / 240, " kr/mån")}`);
-
-  [["low", low], ["base", base], ["high", high]].forEach(([name, data]) => {
+  [["low", low, input.keepReturn - 0.02, input.switchReturn - 0.04], ["base", base, input.keepReturn, input.switchReturn], ["high", high, input.keepReturn + 0.015, input.switchReturn + 0.03]].forEach(([name, data, keepReturn, switchReturn]) => {
     const d = data.switched.balance - data.keep.balance;
+    setText(`${name}-assumptions`, `${(keepReturn * 100).toFixed(1).replace(".", ",")} % / ${(switchReturn * 100).toFixed(1).replace(".", ",")} % avkastning`);
+    setText(`${name}-monthly-keep`, `${money(data.keep.balance / 240)} kr/mån`);
+    setText(`${name}-monthly-switch`, `${money(data.switched.balance / 240)} kr/mån`);
+    setText(`${name}-monthly-diff`, differenceLabel(d / 240, " kr/mån"));
+    document.getElementById(`${name}-monthly-diff`).classList.toggle("negative", d < 0);
     setText(`${name}-keep`, `${compactMoney(data.keep.balance)} kr`);
     setText(`${name}-switch`, `${compactMoney(data.switched.balance)} kr`);
     setText(`${name}-diff`, differenceLabel(d, " kr"));
@@ -280,6 +284,10 @@ document.getElementById("reset-button").addEventListener("click", () => {
   [el.capital.value, el.age.value, el["retirement-age"].value, el.monthly.value, el["wage-growth"].value, el.inflation.value] = [500000, 45, 67, 2500, 1.9, 2];
   realValues.checked = true;
   applyPlan(activePlan, false);
+});
+document.getElementById("show-results").addEventListener("click", () => {
+  document.getElementById("input-details").open = false;
+  document.getElementById("monthly-scenarios").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 document.querySelectorAll("[data-dialog-open]").forEach(button => button.addEventListener("click", () => document.getElementById(button.dataset.dialogOpen).showModal()));
 document.querySelectorAll("dialog").forEach(dialog => {
